@@ -21,15 +21,16 @@
   border-radius: 50%;
   background: radial-gradient(closest-side, rgba(255, 140, 198, .55), rgba(255, 140, 198, 0));
 }
+/* La firma va encima del titular, completa y sin nada delante. El padding deja
+   sitio a los trazos de la J y la última a, que se salen de la caja de la letra. */
 .hero-firma {
-  position: absolute; z-index: 0;
-  left: 50%; top: 36%;
-  translate: -50% -50%;
+  display: inline-block;
+  margin: 0 0 -.34em -.12em;
+  padding: 0 .25em 0 .12em;
   font-family: var(--f-firma);
-  font-size: clamp(8rem, 31vw, 34rem);
+  font-size: clamp(5.4rem, min(10.5vw, 15svh), 10.5rem);
   line-height: 1;
   color: var(--chicle);
-  opacity: .9;
   white-space: nowrap;
   pointer-events: none;
   user-select: none;
@@ -164,7 +165,7 @@
 .foto { flex: none; height: clamp(260px, 34vw, 420px); aspect-ratio: 3 / 4; border-radius: var(--radius); overflow: hidden; background: var(--rosa); }
 .foto--tall { height: clamp(320px, 42vw, 520px); aspect-ratio: 9 / 16; }
 .foto--wide { aspect-ratio: 4 / 3; }
-.foto img { width: 100%; height: 100%; object-fit: cover; }
+.foto img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 28%; }
 
 /* ---------- Agenda ---------- */
 .agenda { padding: var(--section) 0; }
@@ -201,11 +202,12 @@
   .puerta-vtitle { display: none; }
   .puerta-body, .puerta.is-active .puerta-body { position: static; width: auto; opacity: 1; transform: none; pointer-events: auto; align-self: end; }
   .puerta-media, .puerta.is-active .puerta-media { position: relative; inset: auto; width: auto; aspect-ratio: 3 / 4; opacity: 1; transform: none; }
-  .puerta-book .mini-book { width: 70%; }
+  /* El libro y el pin se miden por la altura de su caja para no salirse. */
+  .puerta-book .mini-book { width: auto; height: 80%; }
+  .puerta-pin svg { width: auto; height: 78%; }
 }
 @media (max-width: 900px) {
   .hero { flex-direction: column; align-items: stretch; justify-content: flex-end; min-height: auto; padding-bottom: 6rem; }
-  .hero-firma { top: calc(var(--header-h) + 13vw); translate: -50% 0; font-size: 36vw; }
   .hero-foto { position: relative; right: auto; bottom: auto; height: auto; width: min(62vw, 340px); margin: 8vw auto -4.5rem; }
   .hero-star { width: 84px; height: 84px; top: calc(var(--header-h) + 34vw); }
   .hero-star--sm { display: none; }
@@ -215,7 +217,11 @@
 }
 @media (max-width: 560px) {
   .puerta, .puerta.is-active { grid-template-columns: 1fr; }
-  .puerta-media, .puerta.is-active .puerta-media { aspect-ratio: 16 / 10; order: -1; }
+  .puerta-media, .puerta.is-active .puerta-media { aspect-ratio: 4 / 3; order: -1; }
+  /* Fotos verticales: caja más alta y encuadre en las caras. */
+  .puerta.puerta--historia .puerta-media, .puerta.puerta--mujeres .puerta-media { aspect-ratio: 4 / 5; }
+  .puerta--historia .puerta-media img { object-position: 70% 15%; }
+  .puerta--mujeres .puerta-media img { object-position: 50% 20%; }
   .puerta-num { order: -2; }
   .hero-title { font-size: 4.4rem; }
 }

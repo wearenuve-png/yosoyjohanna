@@ -17,7 +17,7 @@
 
     // Momento de autor: la firma se escribe, el retrato sube y la estrella cae girando.
     const tl = gsap.timeline({ defaults: { ease: 'expo.out' } });
-    tl.fromTo('.hero-firma', { clipPath: 'inset(-20% 100% -20% 0)' }, { clipPath: 'inset(-20% 0% -20% 0)', duration: 1.8, ease: 'power2.inOut' }, 0)
+    tl.fromTo('.hero-firma', { clipPath: 'inset(-30% 100% -30% -10%)' }, { clipPath: 'inset(-30% -10% -30% -10%)', duration: 1.8, ease: 'power2.inOut', clearProps: 'clipPath' }, 0)
       .from('.hero-foto', { yPercent: 14, autoAlpha: 0, duration: 1.6 }, 0.25)
       .from('.hero-star:not(.hero-star--sm)', { scale: 0, rotation: -200, duration: 1.6, ease: 'back.out(1.5)' }, 0.7)
       .from('.hero-star--sm', { scale: 0, rotation: 120, duration: 1.2, ease: 'back.out(2)' }, 1)
@@ -30,7 +30,6 @@
       const st = { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true };
       // El parallax usa propiedades distintas a la entrada (y, xPercent, --spin) para no pisarse.
       gsap.to('.hero-foto', { y: () => innerHeight * 0.12, ease: 'none', scrollTrigger: st });
-      gsap.to('.hero-firma', { xPercent: -14, ease: 'none', scrollTrigger: { ...st } });
       gsap.to('.hero-star:not(.hero-star--sm)', { '--spin': '160deg', y: () => innerHeight * 0.25, ease: 'none', scrollTrigger: { ...st } });
     }
   });
