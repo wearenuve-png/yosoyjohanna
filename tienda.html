@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tienda · Mujeres Progresistas de San Juan</title>
+  <meta name="description" content="Pines, camisetas, tote bags, gorras y tazas de Mujeres Progresistas de San Juan. Tienda de muestra.">
+  <meta name="theme-color" content="#FFD3E8">
+  <link rel="preload" href="assets/fonts/gloock-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/schibsted-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="vendor/lenis/lenis.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/tienda.css">
+  <script>document.documentElement.classList.add('js')</script>
+</head>
+<body data-page="tienda">
+  <a class="skip" href="#main">Saltar al contenido</a>
+  <header data-site-header></header>
+
+  <!-- Dibujos reutilizables de los productos -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <path id="pin-arc" d="M200,200 m-124,0 a124,124 0 1,1 248,0 a124,124 0 1,1 -248,0"/>
+      <symbol id="p-pin" viewBox="0 0 400 400">
+        <circle cx="200" cy="214" r="168" fill="rgba(6,26,56,.22)"/>
+        <circle cx="200" cy="200" r="168" fill="#fff"/>
+        <circle cx="200" cy="200" r="168" fill="none" stroke="#E4E7EF" stroke-width="6"/>
+        <circle cx="200" cy="200" r="148" fill="none" stroke="#0A3261" stroke-width="3"/>
+        <text font-family="Schibsted Grotesk, sans-serif" font-weight="800" font-size="25" letter-spacing="4.6" fill="#0A3261"><textPath href="#pin-arc">MUJERES PROGRESISTAS · SAN JUAN ·</textPath></text>
+        <use href="assets/icons/sprite.svg#flor" x="122" y="122" width="156" height="156"/>
+        <ellipse cx="150" cy="120" rx="60" ry="26" fill="rgba(255,255,255,.55)" transform="rotate(-30 150 120)"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <main id="main">
+    <!-- PORTADA -->
+    <section class="td-hero" aria-labelledby="td-title">
+      <div class="wrap td-hero-grid">
+        <div>
+          <h1 id="td-title" class="display h-xl" data-intro>La tienda.</h1>
+          <p class="lead" data-intro>Lo que se ve en cada actividad de Mujeres Progresistas de San Juan, para llevarlo contigo. Diseños y precios de muestra, pendientes de aprobación.</p>
+          <a class="btn" href="#productos" data-intro>Ver productos <svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#i-arrow-right"/></svg></a>
+        </div>
+        <div class="td-pin" aria-hidden="true" data-intro>
+          <svg viewBox="0 0 400 400" data-pin-hero><use href="#p-pin"/></svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRODUCTOS -->
+    <section class="productos" id="productos" aria-labelledby="prod-title">
+      <div class="wrap">
+        <div class="prod-head">
+          <h2 id="prod-title" class="display h-lg" data-split>Cinco piezas.</h2>
+          <p class="lead" data-reveal>Pasa el cursor por cada una. Toca «Añadir» y mira el carrito.</p>
+        </div>
+        <div class="prod-grid">
+          <article class="prod prod--pin" data-prod data-id="pin" data-name="Pin Mujeres Progresistas" data-price="5">
+            <div class="prod-visual" data-tilt><img class="prod-img" src="assets/fotos/productos/pin-640.webp" srcset="assets/fotos/productos/pin-640.webp 640w, assets/fotos/productos/pin-1200.webp 1200w" sizes="(max-width: 560px) 92vw, (max-width: 900px) 46vw, 46vw" width="1200" height="1200" loading="lazy" decoding="async" alt="Pin redondo blanco con el emblema de flor de cuatro colores y el texto Mujeres Progresistas, San Juan."></div>
+            <div class="prod-info">
+              <h3 class="prod-name">Pin Mujeres Progresistas</h3>
+              <p class="prod-desc">Inspirado en el pin que se lleva en cada actividad.</p>
+              <div class="prod-row"><p class="prod-price">$5</p><button class="btn btn-sm" type="button" data-add>Añadir <svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#i-shopping-bag"/></svg></button></div>
+            </div>
+          </article>
+          <article class="prod prod--tee" data-prod data-id="camiseta" data-name="Camiseta «Grandes cambios»" data-price="25">
+            <div class="prod-visual" data-tilt><img class="prod-img" src="assets/fotos/productos/camiseta-640.webp" srcset="assets/fotos/productos/camiseta-640.webp 640w, assets/fotos/productos/camiseta-1200.webp 1200w" sizes="(max-width: 560px) 92vw, (max-width: 900px) 46vw, 46vw" width="1200" height="1200" loading="lazy" decoding="async" alt="Camiseta fucsia con la frase «Pequeñas acciones, grandes cambios.» en blanco."></div>
+            <div class="prod-info">
+              <h3 class="prod-name">Camiseta «Grandes cambios»</h3>
+              <fieldset class="tallas">
+                <legend class="sr-only">Talla</legend>
+                <label><input type="radio" name="talla" value="S"><span>S</span></label>
+                <label><input type="radio" name="talla" value="M" checked><span>M</span></label>
+                <label><input type="radio" name="talla" value="L"><span>L</span></label>
+                <label><input type="radio" name="talla" value="XL"><span>XL</span></label>
+              </fieldset>
+              <div class="prod-row"><p class="prod-price">$25</p><button class="btn btn-sm" type="button" data-add>Añadir <svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#i-shopping-bag"/></svg></button></div>
+            </div>
+          </article>
+          <article class="prod prod--tote" data-prod data-id="tote" data-name="Tote «Amo servir»" data-price="18">
+            <div class="prod-visual" data-tilt><img class="prod-img" src="assets/fotos/productos/tote-640.webp" srcset="assets/fotos/productos/tote-640.webp 640w, assets/fotos/productos/tote-1200.webp 1200w" sizes="(max-width: 560px) 92vw, (max-width: 900px) 46vw, 30vw" width="1200" height="1200" loading="lazy" decoding="async" alt="Bolsa de lona natural con «Amo servir» en letra cursiva fucsia."></div>
+            <div class="prod-info">
+              <h3 class="prod-name">Tote «Amo servir»</h3>
+              <p class="prod-desc">Lona natural con la firma de Johanna.</p>
+              <div class="prod-row"><p class="prod-price">$18</p><button class="btn btn-sm" type="button" data-add>Añadir <svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#i-shopping-bag"/></svg></button></div>
+            </div>
+          </article>
+          <article class="prod prod--gorra" data-prod data-id="gorra" data-name="Gorra Estrella" data-price="20">
+            <div class="prod-visual" data-tilt><img class="prod-img" src="assets/fotos/productos/gorra-640.webp" srcset="assets/fotos/productos/gorra-640.webp 640w, assets/fotos/productos/gorra-1200.webp 1200w" sizes="(max-width: 560px) 92vw, (max-width: 900px) 46vw, 30vw" width="1200" height="1200" loading="lazy" decoding="async" alt="Gorra azul marino con una estrella amarilla bordada al frente."></div>
+            <div class="prod-info">
+              <h3 class="prod-name">Gorra Estrella</h3>
+              <p class="prod-desc">Azul marino con la estrella del emblema.</p>
+              <div class="prod-row"><p class="prod-price">$20</p><button class="btn btn-sm" type="button" data-add>Añadir <svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#i-shopping-bag"/></svg></button></div>
+            </div>
+          </article>
+          <article class="prod prod--taza" data-prod data-id="taza" data-name="Taza «Fe firme»" data-price="15">
+            <div class="prod-visual" data-tilt><img class="prod-img" src="assets/fotos/productos/taza-640.webp" srcset="assets/fotos/productos/taza-640.webp 640w, assets/fotos/productos/taza-1200.webp 1200w" sizes="(max-width: 560px) 92vw, (max-width: 900px) 46vw, 30vw" width="1200" height="1200" loading="lazy" decoding="async" alt="Taza blanca con «Fe firme» y la cita Josué 1:9."></div>
+            <div class="prod-info">
+              <h3 class="prod-name">Taza «Fe firme»</h3>
+              <p class="prod-desc">Para el café de antes de salir.</p>
+              <div class="prod-row"><p class="prod-price">$15</p><button class="btn btn-sm" type="button" data-add>Añadir <svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#i-shopping-bag"/></svg></button></div>
+            </div>
+          </article>
+        </div>
+        <p class="prod-nota">Tienda de muestra: las fotos son simulaciones de producto hechas con IA y no se procesan pagos.</p>
+      </div>
+    </section>
+
+    <section class="siguiente on-dark" aria-label="Siguiente página">
+      <a class="wrap siguiente-link" href="contacto.html">
+        <span class="siguiente-label">Sigue con</span>
+        <span class="display siguiente-title">Escríbeme <svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#i-arrow-right"/></svg></span>
+      </a>
+    </section>
+  </main>
+
+  <!-- CARRITO -->
+  <div class="drawer-overlay" data-drawer-overlay hidden></div>
+  <aside class="drawer" id="carrito" aria-labelledby="drawer-title" aria-hidden="true" data-drawer>
+    <div class="drawer-head">
+      <h2 id="drawer-title" class="display">Tu carrito</h2>
+      <button class="drawer-close" type="button" data-drawer-close aria-label="Cerrar carrito"><svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#i-x"/></svg></button>
+    </div>
+    <ul class="drawer-items" data-items></ul>
+    <p class="drawer-empty" data-empty>Todavía no has añadido nada.</p>
+    <div class="drawer-foot">
+      <p class="drawer-total"><span>Subtotal</span><strong data-subtotal>$0</strong></p>
+      <button class="btn drawer-pay" type="button" disabled>Pagar</button>
+      <p class="drawer-nota">Tienda de muestra: no se procesan pagos.</p>
+    </div>
+  </aside>
+
+  <footer data-site-footer></footer>
+
+  <script src="vendor/gsap/gsap.min.js"></script>
+  <script src="vendor/gsap/ScrollTrigger.min.js"></script>
+  <script src="vendor/gsap/SplitText.min.js"></script>
+  <script src="vendor/lenis/lenis.min.js"></script>
+  <script src="assets/js/site.js"></script>
+  <script src="assets/js/tienda.js"></script>
+</body>
+</html>

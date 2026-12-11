@@ -1,0 +1,224 @@
+/* ==========================================================================
+   Inicio — portada fucsia con recorte de Johanna, versículo, cinco puertas,
+   fotos reales, agenda y boletín.
+   ========================================================================== */
+
+/* ---------- Portada ---------- */
+.hero {
+  position: relative;
+  min-height: max(100svh, 640px);
+  background: var(--fucsia);
+  color: #fff;
+  overflow: hidden;
+  isolation: isolate;
+  display: flex;
+  align-items: flex-end;
+  padding: calc(var(--header-h) + 2rem) 0 clamp(7rem, 13vh, 9rem);
+}
+.hero::before { /* luz suave detrás del retrato */
+  content: ""; position: absolute; z-index: -1;
+  width: 70vmax; height: 70vmax; right: -18vmax; top: -10vmax;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(255, 140, 198, .55), rgba(255, 140, 198, 0));
+}
+.hero-firma {
+  position: absolute; z-index: 0;
+  left: 50%; top: 36%;
+  translate: -50% -50%;
+  font-family: var(--f-firma);
+  font-size: clamp(8rem, 31vw, 34rem);
+  line-height: 1;
+  color: var(--chicle);
+  opacity: .9;
+  white-space: nowrap;
+  pointer-events: none;
+  user-select: none;
+}
+.hero-foto {
+  position: absolute; z-index: 1;
+  right: clamp(1rem, 8vw, 9rem);
+  bottom: 0;
+  height: min(92svh, 940px);
+  width: auto;
+  max-width: none;
+  filter: drop-shadow(0 30px 60px rgba(110, 11, 60, .35));
+}
+.hero-star {
+  position: absolute; z-index: 2;
+  width: clamp(90px, 11vw, 170px); height: clamp(90px, 11vw, 170px);
+  right: clamp(1rem, 4vw, 4rem); top: calc(var(--header-h) + 4vh);
+  fill: var(--estrella);
+  rotate: var(--spin, 0deg);
+}
+.hero-star--sm { width: 44px; height: 44px; right: auto; left: 46%; top: auto; bottom: 34%; }
+.hero-copy { position: relative; z-index: 3; }
+.hero-title { font-size: clamp(4.2rem, 11.5vw, 11rem); line-height: .86; letter-spacing: -.035em; margin-bottom: 1.6rem; }
+.hero-copy .lead { max-width: 25em; margin-bottom: 2rem; }
+.hero-ctas { display: flex; flex-wrap: wrap; gap: .8rem; }
+.hero-ribbon {
+  position: absolute; z-index: 4;
+  left: -4vw; right: -4vw; bottom: 1.4rem;
+  background: var(--azul-noche); color: #fff;
+  padding: 1rem 0;
+  transform: rotate(-2.2deg);
+  font-family: var(--f-display);
+  font-size: clamp(1.25rem, 2.2vw, 1.9rem);
+  box-shadow: 0 -10px 40px rgba(6, 26, 56, .25);
+}
+.hero-ribbon .star { width: .9em; height: .9em; }
+
+/* ---------- Versículo ---------- */
+.verso { padding: var(--section) 0; background: var(--papel); }
+.verso-inner { max-width: 1180px; }
+.verso-text { font-size: clamp(2rem, 4.6vw, 4.3rem); line-height: 1.08; letter-spacing: -.015em; color: var(--tinta); }
+.verso-cite { display: flex; flex-wrap: wrap; align-items: baseline; gap: .6rem 1.6rem; margin-top: 2.4rem; color: var(--tinta-suave); }
+.verso-cite .firma { font-size: 3.6rem; color: var(--fucsia); line-height: .7; }
+
+/* ---------- Puertas ---------- */
+.puertas-sec { padding: 0 0 var(--section); background: var(--papel); }
+.puertas-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 1.5rem 3rem; margin-bottom: clamp(2rem, 4vw, 3.5rem); }
+.puertas-head .lead { max-width: 22em; color: var(--tinta-suave); }
+.puertas { display: flex; gap: .6rem; height: clamp(520px, 74vh, 720px); }
+.puerta {
+  --bg: var(--azul); --fg: #fff;
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  display: block;
+  border-radius: var(--radius);
+  background: var(--bg); color: var(--fg);
+  text-decoration: none;
+  overflow: hidden;
+  transition: flex-grow .8s var(--ease);
+}
+.puerta.is-active { flex-grow: 5.2; }
+.puerta--mujeres { --bg: var(--fucsia); }
+.puerta--podcast { --bg: var(--morado); }
+.puerta--libro { --bg: var(--estrella); --fg: var(--azul-noche); --focus: var(--azul-noche); }
+.puerta--tienda { --bg: var(--rosa); --fg: var(--fucsia-ink); }
+.puerta:focus-visible { outline-offset: 4px; outline-color: var(--fucsia); }
+.puerta-num { position: absolute; top: 1.4rem; left: 1.4rem; font-weight: 800; font-size: .82rem; letter-spacing: .14em; font-variant-numeric: tabular-nums; }
+.puerta-vtitle {
+  position: absolute; left: 50%; bottom: 1.6rem;
+  writing-mode: vertical-rl; transform: translateX(-50%) rotate(180deg);
+  font-family: var(--f-display); font-size: 1.7rem; white-space: nowrap;
+  transition: opacity .4s var(--ease);
+}
+.puerta-body {
+  position: absolute; z-index: 2; left: clamp(1.4rem, 2.4vw, 2.4rem); bottom: clamp(1.4rem, 2.4vw, 2.4rem);
+  width: min(23rem, 46%);
+  display: flex; flex-direction: column; gap: .9rem; align-items: flex-start;
+  opacity: 0; transform: translateY(14px);
+  transition: opacity .35s var(--ease), transform .5s var(--ease);
+  pointer-events: none;
+}
+.puerta-title { font-size: clamp(2.4rem, 3.8vw, 3.8rem); line-height: .95; }
+.puerta-desc { font-size: 1.02rem; line-height: 1.5; }
+.puerta-go { display: inline-flex; align-items: center; gap: .45rem; font-weight: 700; border-bottom: 1.5px solid currentColor; padding-bottom: .15rem; }
+.puerta-media {
+  position: absolute; z-index: 1; top: 1.2rem; right: 1.2rem; bottom: 1.2rem;
+  width: 44%;
+  border-radius: calc(var(--radius) - 6px);
+  overflow: hidden;
+  opacity: 0; transform: scale(.94);
+  transition: opacity .4s var(--ease), transform .8s var(--ease);
+}
+.puerta-media img { width: 100%; height: 100%; object-fit: cover; }
+.puerta--historia .puerta-media img { object-position: 88% 26%; }
+.puerta.is-active .puerta-vtitle { opacity: 0; }
+.puerta.is-active .puerta-body { opacity: 1; transform: none; transition-delay: .25s; pointer-events: auto; }
+.puerta.is-active .puerta-media { opacity: 1; transform: none; transition-delay: .15s; }
+
+.puerta-wave { display: flex; align-items: center; justify-content: center; gap: 5px; background: rgba(255,255,255,.08); }
+.puerta-wave i { width: 6px; height: 30%; border-radius: 3px; background: var(--chicle); animation: wave 1.1s ease-in-out infinite alternate; }
+.puerta-wave i:nth-child(3n) { animation-duration: .8s; background: var(--estrella); }
+.puerta-wave i:nth-child(4n+1) { animation-duration: 1.4s; }
+.puerta-wave i:nth-child(5n+2) { animation-duration: .95s; background: #fff; }
+.puerta-wave i:nth-child(2n) { animation-delay: -.4s; }
+@keyframes wave { from { height: 12%; } to { height: 70%; } }
+
+.puerta-book { display: grid; place-items: center; background: rgba(6,26,56,.08); perspective: 900px; }
+.mini-book {
+  width: 62%; aspect-ratio: 2 / 3;
+  display: flex; flex-direction: column; justify-content: space-between;
+  padding: 1.2rem 1rem;
+  background: var(--azul-noche); color: #fff;
+  border-radius: 3px 10px 10px 3px;
+  box-shadow: inset 8px 0 0 rgba(255,255,255,.08), 18px 24px 40px rgba(6,26,56,.35);
+  font-family: var(--f-display); font-size: clamp(1.1rem, 1.6vw, 1.6rem); line-height: 1;
+  transform: rotateY(-18deg) rotateX(4deg);
+  transition: transform .8s var(--ease);
+}
+.mini-book small { font-family: var(--f-body); font-size: .72rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--estrella); }
+.puerta--libro:hover .mini-book { transform: rotateY(-6deg); }
+
+.puerta-pin { display: grid; place-items: center; background: #fff; }
+.puerta-pin svg { width: 62%; height: auto; animation: girar 24s linear infinite; }
+@keyframes girar { to { transform: rotate(360deg); } }
+
+/* ---------- En la calle ---------- */
+.calle { padding: var(--section) 0; background: var(--rosa-claro); overflow: hidden; }
+.calle-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 1.5rem 3rem; margin-bottom: clamp(2.5rem, 5vw, 4rem); }
+.calle-head .lead { max-width: 24em; color: var(--tinta-suave); }
+.calle-strip .marquee-track { align-items: center; gap: 1rem; padding-right: 1rem; }
+.foto { flex: none; height: clamp(260px, 34vw, 420px); aspect-ratio: 3 / 4; border-radius: var(--radius); overflow: hidden; background: var(--rosa); }
+.foto--tall { height: clamp(320px, 42vw, 520px); aspect-ratio: 9 / 16; }
+.foto--wide { aspect-ratio: 4 / 3; }
+.foto img { width: 100%; height: 100%; object-fit: cover; }
+
+/* ---------- Agenda ---------- */
+.agenda { padding: var(--section) 0; }
+.agenda-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 1.5rem 3rem; margin-bottom: clamp(2rem, 4vw, 3.5rem); }
+.agenda-head .lead { max-width: 24em; color: var(--tinta-suave); }
+.agenda-list { display: grid; gap: 1rem; }
+.evento {
+  display: grid; grid-template-columns: auto 1fr auto; gap: 1.5rem clamp(1.5rem, 4vw, 4rem); align-items: start;
+  padding: clamp(1.6rem, 3vw, 2.6rem);
+  border-radius: var(--radius);
+  background: var(--azul); color: #fff;
+}
+.evento--rosa { background: var(--rosa); color: var(--fucsia-ink); }
+.evento-fecha { display: flex; align-items: center; gap: .8rem; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; font-size: .85rem; line-height: 1.2; }
+.evento-dia { font-family: var(--f-display); font-size: clamp(3.4rem, 6vw, 5.4rem); line-height: .9; letter-spacing: -.02em; text-transform: none; }
+.evento-title { font-size: clamp(1.9rem, 3.2vw, 2.9rem); line-height: 1; margin-bottom: .7rem; }
+.evento p { max-width: 34em; }
+.evento-meta { display: flex; flex-wrap: wrap; gap: .6rem 1.6rem; margin-top: 1.1rem; font-weight: 600; font-size: .95rem; }
+.evento-meta li { display: inline-flex; align-items: center; gap: .45rem; }
+.evento-estado { align-self: start; padding: .4rem .85rem; border-radius: 999px; border: 1.5px solid currentColor; font-weight: 700; font-size: .8rem; letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; }
+
+/* ---------- Boletín ---------- */
+.boletin { position: relative; overflow: hidden; padding: var(--section) 0; background: var(--fucsia); color: #fff; }
+.boletin-inner { position: relative; z-index: 1; }
+.boletin h2 { max-width: 13em; margin-bottom: 2.4rem; }
+.boletin .field-pill input { border-color: transparent; }
+.boletin-flor { position: absolute; right: -6vw; bottom: -10vw; width: clamp(260px, 36vw, 560px); height: auto; opacity: .95; animation: girar 60s linear infinite; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1080px) {
+  .puertas { height: auto; flex-direction: column; }
+  .puerta, .puerta.is-active { flex: none; min-height: 0; display: grid; grid-template-columns: 1fr 40%; gap: 1rem; padding: 1.2rem; }
+  .puerta-num { position: static; grid-column: 1 / -1; }
+  .puerta-vtitle { display: none; }
+  .puerta-body, .puerta.is-active .puerta-body { position: static; width: auto; opacity: 1; transform: none; pointer-events: auto; align-self: end; }
+  .puerta-media, .puerta.is-active .puerta-media { position: relative; inset: auto; width: auto; aspect-ratio: 3 / 4; opacity: 1; transform: none; }
+  .puerta-book .mini-book { width: 70%; }
+}
+@media (max-width: 900px) {
+  .hero { flex-direction: column; align-items: stretch; justify-content: flex-end; min-height: auto; padding-bottom: 6rem; }
+  .hero-firma { top: calc(var(--header-h) + 13vw); translate: -50% 0; font-size: 36vw; }
+  .hero-foto { position: relative; right: auto; bottom: auto; height: auto; width: min(62vw, 340px); margin: 8vw auto -4.5rem; }
+  .hero-star { width: 84px; height: 84px; top: calc(var(--header-h) + 34vw); }
+  .hero-star--sm { display: none; }
+  .hero-copy { padding-top: 2rem; background: linear-gradient(to bottom, rgba(222,30,123,0), var(--fucsia) 4rem); }
+  .evento { grid-template-columns: 1fr; }
+  .evento-estado { justify-self: start; grid-row: 1; }
+}
+@media (max-width: 560px) {
+  .puerta, .puerta.is-active { grid-template-columns: 1fr; }
+  .puerta-media, .puerta.is-active .puerta-media { aspect-ratio: 16 / 10; order: -1; }
+  .puerta-num { order: -2; }
+  .hero-title { font-size: 4.4rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .puerta-wave i, .puerta-pin svg, .boletin-flor { animation: none; }
+}

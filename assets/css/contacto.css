@@ -1,0 +1,63 @@
+/* ==========================================================================
+   Contacto — una carta sobre fucsia: el formulario se lee como una frase.
+   ========================================================================== */
+
+.carta-sec { position: relative; overflow: hidden; background: var(--fucsia); color: #fff; padding: calc(var(--header-h) + clamp(2.5rem, 7vh, 5rem)) 0 var(--section); min-height: 100svh; }
+.carta-star { position: absolute; right: -6vw; top: 8vh; width: clamp(220px, 30vw, 460px); height: clamp(220px, 30vw, 460px); fill: var(--fucsia-deep); opacity: .55; rotate: 14deg; }
+.carta-sec h1 { position: relative; margin-bottom: clamp(2rem, 5vh, 3.5rem); }
+.carta { position: relative; }
+.carta-frase { font-size: clamp(1.7rem, 3.6vw, 3.4rem); line-height: 1.5; letter-spacing: -.01em; max-width: 25em; }
+.hueco { position: relative; display: inline-block; vertical-align: baseline; }
+.hueco input, .hueco select {
+  font: inherit; letter-spacing: inherit; color: #fff;
+  background: transparent; border: 0; border-radius: 0;
+  border-bottom: 2px solid rgba(255,255,255,.75);
+  padding: 0 .1em .02em; margin: 0 .05em;
+  min-width: 4ch; max-width: 80vw;
+  field-sizing: content;
+  transition: border-color .3s, background .3s;
+}
+.hueco input { width: 9ch; }
+.hueco input[type="email"] { width: 11ch; }
+.hueco select { appearance: none; cursor: pointer; padding-right: .5em; background-image: linear-gradient(45deg, transparent 50%, #fff 50%), linear-gradient(135deg, #fff 50%, transparent 50%); background-position: calc(100% - .3em) 55%, calc(100% - .12em) 55%; background-size: .18em .18em; background-repeat: no-repeat; }
+.hueco select option { color: var(--tinta); font-family: var(--f-body); font-size: 1rem; }
+.hueco input::placeholder { color: rgba(255,255,255,.82); }
+.hueco select:invalid { color: rgba(255,255,255,.86); }
+.hueco input:focus, .hueco select:focus { outline: none; border-bottom-color: var(--estrella); background: rgba(255,255,255,.08); }
+.hueco [aria-invalid="true"] { border-bottom-color: var(--estrella); border-bottom-style: dashed; }
+@supports (field-sizing: content) { .hueco input, .hueco input[type="email"] { width: auto; } }
+
+.carta-extra { margin-top: clamp(2rem, 5vh, 3.5rem); max-width: 40rem; display: flex; flex-direction: column; gap: .7rem; }
+.carta-label { font-weight: 700; }
+.carta-label span { font-weight: 500; }
+.carta-extra textarea { width: 100%; padding: 1rem 1.1rem; border-radius: 14px; border: 1.5px solid rgba(255,255,255,.5); background: rgba(255,255,255,.1); color: #fff; font-size: 1.02rem; resize: vertical; }
+.carta-extra textarea:focus { outline: none; border-color: #fff; background: rgba(255,255,255,.16); }
+.carta-count { align-self: flex-end; font-size: .85rem; font-variant-numeric: tabular-nums; }
+.carta-check { display: flex; gap: .7rem; align-items: flex-start; font-size: .98rem; cursor: pointer; }
+.carta-check input { width: 22px; height: 22px; margin: .1rem 0 0; accent-color: var(--azul-noche); flex: none; }
+.carta-errores { font-weight: 700; background: var(--azul-noche); padding: .8rem 1rem; border-radius: 12px; }
+.carta-errores:empty { display: none; }
+.carta-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; margin-top: .6rem; }
+.carta-nota { font-size: .88rem; }
+
+.carta-gracias { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 1.2rem; max-width: 40rem; padding-top: 1rem; }
+.carta-gracias:focus { outline: none; }
+.carta-gracias[hidden] { display: none; }
+.gracias-flor { width: 140px; height: 140px; }
+.gracias-title { font-size: clamp(2.6rem, 6vw, 5rem); line-height: 1; }
+
+/* ---------- Redes ---------- */
+.otras { padding: var(--section) 0; }
+.otras-grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: 2rem 5rem; align-items: start; }
+.otras-list { border-top: 2px solid var(--tinta); }
+.otras-list a { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 1.2rem; padding: 1.4rem 0; border-bottom: 1px solid var(--linea); text-decoration: none; transition: padding .4s var(--ease), color .3s; }
+.otras-list a:hover { padding-left: .8rem; color: var(--fucsia-deep); }
+.otras-list .icon { width: 1.6rem; height: 1.6rem; }
+.otras-list span { display: flex; flex-direction: column; color: var(--tinta-suave); }
+.otras-list strong { font-family: var(--f-display); font-weight: 400; font-size: clamp(1.4rem, 2.4vw, 2rem); color: var(--tinta); line-height: 1.1; }
+.otras-list a:hover strong { color: var(--fucsia-deep); }
+
+@media (max-width: 900px) {
+  .otras-grid { grid-template-columns: 1fr; }
+  .carta-frase { line-height: 1.6; }
+}

@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Escríbeme · Johanna Giusti</title>
+  <meta name="description" content="Escríbeme: invitaciones a eventos, prensa, el podcast Mujeres en Acción o unirte a Mujeres Progresistas de San Juan.">
+  <meta name="theme-color" content="#DE1E7B">
+  <link rel="preload" href="assets/fonts/gloock-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/schibsted-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="vendor/lenis/lenis.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/contacto.css">
+  <script>document.documentElement.classList.add('js')</script>
+</head>
+<body data-page="contacto" class="hdr-light">
+  <a class="skip" href="#main">Saltar al contenido</a>
+  <header data-site-header></header>
+
+  <main id="main">
+    <section class="carta-sec on-fucsia" aria-labelledby="ct-title">
+      <svg class="carta-star" aria-hidden="true"><use href="assets/icons/sprite.svg#estrella"/></svg>
+      <div class="wrap">
+        <h1 id="ct-title" class="display h-xl" data-intro>Escríbeme.</h1>
+
+        <form class="carta" data-carta novalidate>
+          <p class="carta-frase display" data-frase>
+            Hola, Johanna. Me llamo
+            <span class="hueco"><label class="sr-only" for="c-nombre">Tu nombre</label><input id="c-nombre" name="nombre" autocomplete="name" placeholder="tu nombre" required>,</span>
+            vivo en
+            <span class="hueco"><label class="sr-only" for="c-barrio">Dónde vives</label><select id="c-barrio" name="barrio" required>
+              <option value="">tu barrio</option>
+              <option>Santurce</option><option>Río Piedras</option><option>Hato Rey</option><option>Viejo San Juan</option>
+              <option>Puerta de Tierra</option><option>Condado</option><option>Ocean Park</option><option>Cupey</option>
+              <option>Caimito</option><option>Monacillo</option><option>otro lugar de San Juan</option><option>fuera de San Juan</option>
+            </select></span>
+            y te escribo para
+            <span class="hueco"><label class="sr-only" for="c-motivo">Motivo</label><select id="c-motivo" name="motivo" required>
+              <option value="">el motivo</option>
+              <option value="evento">invitarte a un evento</option>
+              <option value="podcast">proponer una invitada para el podcast</option>
+              <option value="mujeres">unirme a Mujeres Progresistas</option>
+              <option value="prensa">una consulta de prensa</option>
+              <option value="tienda">preguntar por la tienda</option>
+              <option value="otro">otra cosa</option>
+            </select>.</span>
+            Me puedes contestar a
+            <span class="hueco"><label class="sr-only" for="c-email">Tu correo electrónico</label><input id="c-email" name="email" type="email" autocomplete="email" placeholder="tu@correo.com" required>.</span>
+          </p>
+
+          <div class="carta-extra">
+            <label class="carta-label" for="c-mensaje">Cuéntale más <span>(opcional)</span></label>
+            <textarea id="c-mensaje" name="mensaje" rows="4" maxlength="600"></textarea>
+            <p class="carta-count" aria-live="polite"><span data-count>0</span> / 600</p>
+            <label class="carta-check"><input type="checkbox" name="consent" id="c-consent" required> Acepto que usen mis datos solo para responder este mensaje.</label>
+            <p class="carta-errores" data-errores role="alert"></p>
+            <div class="carta-actions">
+              <button class="btn btn-blanco" type="submit">Enviar mensaje <svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#i-arrow-right"/></svg></button>
+              <p class="carta-nota">Formulario de muestra: todavía no se envía a ningún lado.</p>
+            </div>
+          </div>
+        </form>
+
+        <div class="carta-gracias" data-gracias hidden tabindex="-1">
+          <svg class="gracias-flor" aria-hidden="true" viewBox="0 0 200 200"><use href="assets/icons/sprite.svg#flor"/></svg>
+          <p class="display gracias-title">¡Gracias, <span data-gracias-nombre></span>!</p>
+          <p class="lead">Tu mensaje quedó listo. En la versión final llegará directo a mi equipo.</p>
+          <button class="btn btn-linea-clara" type="button" data-otra>Escribir otro mensaje</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="otras" aria-labelledby="otras-title">
+      <div class="wrap otras-grid">
+        <h2 id="otras-title" class="display h-md">También en redes.</h2>
+        <ul class="otras-list">
+          <li><a href="https://www.instagram.com/johanna.giusti/" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#b-instagram"/></svg><span><strong>@johanna.giusti</strong>Instagram personal</span><svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#i-arrow-up-right"/></svg></a></li>
+          <li><a href="https://www.instagram.com/mujeresprogresistassj/" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#b-instagram"/></svg><span><strong>@mujeresprogresistassj</strong>Mujeres Progresistas de San Juan</span><svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#i-arrow-up-right"/></svg></a></li>
+          <li><a href="https://www.instagram.com/mujeresconsazon/" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#b-instagram"/></svg><span><strong>@mujeresconsazon</strong>Fundación Mujeres con Sazón</span><svg class="icon" aria-hidden="true"><use href="assets/icons/sprite.svg#i-arrow-up-right"/></svg></a></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer data-site-footer></footer>
+
+  <script src="vendor/gsap/gsap.min.js"></script>
+  <script src="vendor/gsap/ScrollTrigger.min.js"></script>
+  <script src="vendor/gsap/SplitText.min.js"></script>
+  <script src="vendor/lenis/lenis.min.js"></script>
+  <script src="assets/js/site.js"></script>
+  <script src="assets/js/contacto.js"></script>
+</body>
+</html>
